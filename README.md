@@ -1,5 +1,7 @@
 # FastCdReplace
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 FastCdReplace is a Windows Forms tool for applying the project's CD rules to blocks of positive integers. It reads plain text and can write both a readable result and a binary result for [FastDcReplace](https://github.com/andrew-berezovskyi/Fast-DC-Replace).
 
 ## Run on Windows
@@ -38,3 +40,7 @@ The text result uses the same count-and-values layout. Binary blocks store a 24-
 | [CdTextTransformer.cs](FastCdReplace/Core/CdTextTransformer.cs) | CD transformation rules |
 
 This educational utility implements a project-specific format for integer blocks. There is no automated test project in this repository. To inspect both output paths manually, run the sample above, open the resulting `CD-out` folder in FastDcReplace, and compare the two reconstructed sequences with the input values.
+
+## License
+
+The original application code and accompanying documentation are available under the [MIT License](LICENSE).
