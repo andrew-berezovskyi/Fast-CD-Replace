@@ -1,6 +1,6 @@
 # FastCdReplace
 
-FastCdReplace is a Windows Forms tool for applying the project's CD rules to blocks of positive integers. It reads plain text and can write both a readable result and a binary result for [FastDcReplace](https://github.com/andrew-berezovskyi/FastDcReplace).
+FastCdReplace is a Windows Forms tool for applying the project's CD rules to blocks of positive integers. It reads plain text and can write both a readable result and a binary result for [FastDcReplace](https://github.com/andrew-berezovskyi/Fast-DC-Replace).
 
 ## Run on Windows
 
