@@ -1,20 +1,24 @@
 # FastCdReplace
 
-A Windows application that transforms blocks of positive integers using the project's CD rules. It processes one or two text files from a selected `CD-in` folder and can write both text and binary output. The interface shows progress and optional statistics.
+FastCdReplace is a Windows Forms tool for applying the project's CD rules to blocks of positive integers. It reads plain text and can write both a readable result and a binary result for [FastDcReplace](https://github.com/andrew-berezovskyi/Fast-DC-Replace).
 
-## Requirements and run
+## Run on Windows
 
-Install Windows and the .NET 8 SDK. Open `FastCdReplace.slnx` in a compatible Visual Studio version, or run from the repository root:
+Install the .NET 8 SDK and run from the repository root:
 
 ```powershell
 dotnet run --project FastCdReplace/FastCdReplace.csproj
 ```
 
-Select a folder containing one or two `.txt` files and start processing. Only files at the top level of the selected folder are read. Two files can be processed concurrently.
+For IDE use, open [FastCdReplace.slnx](FastCdReplace.slnx) in a Visual Studio version with `.slnx` support and the .NET desktop development workload.
 
-## Input and output
+## Process a file
 
-Each block starts with the number of values in the block, followed by that many positive integers. Whitespace separates the numbers. For example:
+1. Create an input folder such as `CD-in` and place one or two `.txt` files directly inside it. The app does not search subfolders.
+2. Start the app, select that folder, and start processing. Enable parallel processing to handle two files concurrently.
+3. By default, inspect `CD-out` beside the input folder. Each input produces `<name>-CDout.txt` and `<name>-CDout.bin`. Disable output creation if you only want processing progress and optional statistics.
+
+Each block begins with its value count, followed by that many positive integers. Whitespace separates the numbers. For example, this block contains three values:
 
 ```text
 3
@@ -23,6 +27,14 @@ Each block starts with the number of values in the block, followed by that many 
 1
 ```
 
-By default, the app creates `CD-out` beside the selected `CD-in` folder. Each input produces `<name>-CDout.txt` and `<name>-CDout.bin`. The binary format stores a 24-bit block length followed by unary-coded values and is intended for the companion [FastDcReplace](https://github.com/andrew-berezovskyi/FastDcReplace) project.
+The text result uses the same count-and-values layout. Binary blocks store a 24-bit value count followed by unary-coded values. Use the companion app to read either output format.
 
-The specific transformation patterns are implemented in `FastCdReplace/Core/CdTextTransformer.cs`. This is a task-specific educational transformation, not a general file compressor. Disabling output folder creation still processes the input but does not write result files.
+## How it works
+
+| Source | Responsibility |
+| --- | --- |
+| [MainForm.cs](FastCdReplace/Forms/MainForm.cs) | Folder selection, processing options, progress, and statistics |
+| [CdAlgorithmProcessor.cs](FastCdReplace/Core/CdAlgorithmProcessor.cs) | Text input, per-block processing, and output writing |
+| [CdTextTransformer.cs](FastCdReplace/Core/CdTextTransformer.cs) | CD transformation rules |
+
+This educational utility implements a project-specific format for integer blocks. There is no automated test project in this repository. To inspect both output paths manually, run the sample above, open the resulting `CD-out` folder in FastDcReplace, and compare the two reconstructed sequences with the input values.
